@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriHorizon — Application Mobile</title>
+  <style>
+    :root {
+      --vert-fonce: #14532d;
+      --vert-principal: #15803d;
+      --vert-clair: #22c55e;
+      --vert-doux: #dcfce7;
+      --jaune: #facc15;
+      --jaune-doux: #fef9c3;
+      --blanc: #ffffff;
+      --fond: #f4f7f5;
+      --texte: #111827;
+      --texte-muted: #4b5563;
+      --ombre: 0 6px 18px rgba(20, 83, 45, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--fond);
+      color: var(--texte);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--vert-fonce), var(--vert-principal));
+      color: var(--blanc);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--jaune);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--blanc);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--ombre);
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+  </head>
+  
