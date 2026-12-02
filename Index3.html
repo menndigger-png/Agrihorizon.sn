@@ -1,0 +1,286 @@
+  <script>
+    const REGIONS = [
+      { name: "Dakar", lat: 14.7167, lon: -17.4677, temp: 27, cond: "Ensoleillé et brise marine", hum: 68, wind: 18, rain: 10, advice: "Privilégiez l'irrigation tôt le matin et surveillez l'humidité sur les cultures maraîchères côtières." },
+      { name: "Thiès", lat: 14.7886, lon: -16.9260, temp: 30, cond: "Ciel dégagé à peu nuageux", hum: 55, wind: 16, rain: 10, advice: "Bonnes conditions pour les travaux d'entretien des vergers et le paillage des planches." },
+      { name: "Diourbel", lat: 14.6500, lon: -16.2333, temp: 34, cond: "Chaud et ensoleillé", hum: 34, wind: 14, rain: 5, advice: "Évitez les travaux lourds aux heures les plus chaudes ; arrosez en fin d'après-midi." },
+      { name: "Fatick", lat: 14.3390, lon: -16.4111, temp: 32, cond: "Ensoleillé", hum: 46, wind: 15, rain: 10, advice: "Vérifiez la salinité de l'eau d'irrigation et protégez les jeunes plants contre l'évaporation." },
+      { name: "Kaolack", lat: 14.1510, lon: -16.0726, temp: 34, cond: "Chaud et clair", hum: 38, wind: 13, rain: 5, advice: "Idéal pour le séchage, le tri ou la préparation des sols avant semis." },
+      { name: "Kaffrine", lat: 14.1059, lon: -15.5508, temp: 35, cond: "Ensoleillé et sec", hum: 30, wind: 14, rain: 5, advice: "Renforcez le paillage organique pour limiter la perte d'eau du sol." },
+      { name: "Tambacounda", lat: 13.7707, lon: -13.6673, temp: 36, cond: "Très ensoleillé", hum: 28, wind: 12, rain: 5, advice: "Arrosage matinal recommandé, ombrage conseillé pour les pépinières et jeunes arbres." },
+      { name: "Kédougou", lat: 12.5579, lon: -12.1743, temp: 34, cond: "Chaud avec passages nuageux", hum: 42, wind: 10, rain: 15, advice: "Surveillez l'humidité du sol et protégez les pentes contre le ruissellement." },
+      { name: "Matam", lat: 15.6559, lon: -13.2554, temp: 37, cond: "Chaud et sec", hum: 24, wind: 15, rain: 0, advice: "Optimisez chaque goutte d'eau et contrôlez les besoins hydriques des cultures pérennes." },
+      { name: "Saint-Louis", lat: 16.0179, lon: -16.4896, temp: 29, cond: "Venteux et ensoleillé", hum: 58, wind: 22, rain: 5, advice: "Tuteurez les plants hauts et protégez les pépinières légères contre le vent." },
+      { name: "Louga", lat: 15.6187, lon: -16.2244, temp: 32, cond: "Ensoleillé avec brise", hum: 40, wind: 17, rain: 5, advice: "Favorisez les apports de matière organique pour améliorer la rétention d'eau des sols sableux." },
+      { name: "Ziguinchor", lat: 12.5681, lon: -16.2719, temp: 31, cond: "Doux et humide", hum: 74, wind: 11, rain: 20, advice: "Surveillez les maladies fongiques et assurez un bon drainage des parcelles." },
+      { name: "Kolda", lat: 12.8833, lon: -14.9500, temp: 33, cond: "Ensoleillé et modérément humide", hum: 56, wind: 11, rain: 15, advice: "Bonne fenêtre pour le suivi des vergers et l'entretien des haies vives." },
+      { name: "Sédhiou", lat: 12.7081, lon: -15.5569, temp: 32, cond: "Clair et humide", hum: 62, wind: 10, rain: 15, advice: "Inspectez régulièrement le feuillage pour détecter précocement tout signe de ravageur." }
+    ];
+
+    const MODULE_THEMES = [
+      {
+        title: "Module 1 : Cultures maraîchères",
+        lessons: [
+          "Choix du site, exposition et qualité de l'eau",
+          "Préparation du sol et confection des planches",
+          "Conduite de la pépinière maraîchère",
+          "Repiquage et densité de plantation",
+          "Techniques d'irrigation économes en eau",
+          "Fertilisation équilibrée du maraîchage",
+          "Reconnaissance et gestion des ravageurs",
+          "Prévention des maladies maraîchères",
+          "Désherbage et entretien régulier des parcelles",
+          "Récolte, tri et conservation post-récolte"
+        ]
+      },
+      {
+        title: "Module 2 : Aménagement d'un verger",
+        lessons: [
+          "Planification et piquetage du verger",
+          "Trouaison et amendement organique",
+          "Sélection de plants sains et certifiés",
+          "Mise en terre et arrosage de reprise",
+          "Tuteurage et paillage autour des plants",
+          "Taille de formation et taille d'entretien",
+          "Gestion de l'eau en arboriculture",
+          "Protection des jeunes arbres contre les nuisibles",
+          "Suivi de la floraison et de la nouaison",
+          "Récolte à maturité et valorisation des fruits"
+        ]
+      },
+      {
+        title: "Module 3 : Aménagement d'espaces verts",
+        lessons: [
+          "Diagnostic du terrain et lecture des contraintes",
+          "Conception et organisation des espaces verts",
+          "Préparation et nivellement des sols",
+          "Installation de pelouses et couvre-sols",
+          "Choix des plantes ornementales et arbustes",
+          "Systèmes d'arrosage des espaces verts",
+          "Entretien saisonnier et tonte raisonnée",
+          "Taille des haies et mise en forme",
+          "Gestion et compostage des déchets verts",
+          "Maintien durable et esthétique des aménagements"
+        ]
+      },
+      {
+        title: "Module 4 : Fertilisation & protection phytosanitaire",
+        lessons: [
+          "Diagnostic de la fertilité du sol",
+          "Production et usage du compost de qualité",
+          "Apport raisonné des engrais organiques et minéraux",
+          "Calcul des doses et calendrier d'application",
+          "Identification des insectes ravageurs",
+          "Gestion des maladies fongiques et bactériennes",
+          "Principes de la lutte intégrée (IPM)",
+          "Équipements de protection individuelle (EPI)",
+          "Réglage et sécurité de la pulvérisation",
+          "Stockage sécurisé et gestion des emballages vides"
+        ]
+      },
+      {
+        title: "Module 5 : Suivi technique & encadrement",
+        lessons: [
+          "Tenue rigoureuse du cahier d'exploitation",
+          "Suivi hebdomadaire de la croissance des cultures",
+          "Pilotage de l'eau et maîtrise des charges",
+          "Estimation prévisionnelle des rendements",
+          "Calcul des coûts de production et marge",
+          "Organisation de la récolte et de la mise en marché",
+          "Critères de qualité exigés par les acheteurs",
+          "Travail en groupe et encadrement des producteurs",
+          "Adaptation aux variations climatiques",
+          "Bilan de campagne et plan d'amélioration"
+        ]
+      }
+    ];
+
+    const DETAILED_LESSONS = {
+      "0_0": {
+        code: "M1-L01",
+        objective: "Identifier une parcelle maraîchère viable, évaluer l'ensoleillement (6 à 8 h/jour) et vérifier la disponibilité et la qualité de l'eau avant d'investir.",
+        steps: [
+          "Visiter la parcelle matin et après-midi pour vérifier l'ensoleillement direct, la pente douce (1 à 2 %) et l'absence de zone inondable.",
+          "Tester le sol sur 30 à 40 cm pour vérifier sa souplesse, sa matière organique et l'absence de couche compactée ou salée.",
+          "Contrôler la source d'eau (débit réel en saison sèche, clarté, absence de salinité excessive) et prévoir une protection contre le bétail et le vent."
+        ],
+        vigilance: "Éviter l'ombre dense des grands arbres et ne pas démarrer une grande surface sans vérifier le débit d'eau en période chaude.",
+        summary: "Un bon emplacement et une eau fiable sécurisent la reprise des cultures et limitent les pertes dès le départ."
+      }
+    };
+
+    const QUIZ_BANK = [
+      { q: "Quel est le meilleur moment de la journée pour arroser en climat chaud ?", options: ["En plein midi", "Tôt le matin ou en fin de journée", "Une fois par mois"], ans: 1 },
+      { q: "Combien d'heures de soleil direct faut-il privilégier pour une parcelle maraîchère ?", options: ["1 à 2 heures", "6 à 8 heures par jour", "Aucune lumière directe"], ans: 1 },
+      { q: "Quel est l'intérêt du paillage autour des jeunes arbres d'un verger ?", options: ["Conserver l'humidité du sol et limiter les herbes concurrentes", "Augmenter l'évaporation", "Remplacer toute surveillance"], ans: 0 },
+      { q: "Pourquoi porter des Équipements de Protection Individuelle (EPI) lors d'un traitement ?", options: ["Pour protéger la santé de l'opérateur", "Pour augmenter le vent", "Pour éviter de lire l'étiquette"], ans: 0 },
+      { q: "À quoi sert principalement le cahier d'exploitation agricole ?", options: ["À tracer les opérations, intrants et coûts pour mieux décider", "À remplacer les visites sur le terrain", "À garder uniquement des photos"], ans: 0 }
+    ];
+
+    let currentModule = 0;
+    let currentLesson = 0;
+    let userAccount = JSON.parse(localStorage.getItem("agrihorizon_account") || "null");
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("fr-FR", { hour12: false });
+      document.getElementById("liveDate").textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      document.getElementById("liveTime").textContent = timeStr;
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page").forEach(p => {
+        p.style.display = "none";
+      });
+      document.getElementById("page-" + pageId).style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function weatherCodeToText(code) {
+      if (code === 0) return "Ciel dégagé et ensoleillé";
+      if ([1, 2].includes(code)) return "Peu nuageux";
+      if (code === 3) return "Couvert";
+      if ([45, 48].includes(code)) return "Brume";
+      if ([51, 53, 55, 61, 63, 65].includes(code)) return "Pluie active";
+      if ([80, 81, 82, 95, 96, 99].includes(code)) return "Averses ou orages";
+      return "Conditions variables";
+    }
+
+    function initRegions() {
+      const sel = document.getElementById("regionSelect");
+      REGIONS.forEach((r, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = r.name;
+        sel.appendChild(opt);
+      });
+      sel.value = 6; // Tambacounda par défaut
+      renderMeteo();
+    }
+
+    async function renderMeteo() {
+      const idx = Number(document.getElementById("regionSelect").value || 0);
+      const r = REGIONS[idx];
+      const box = document.getElementById("meteoBox");
+      box.innerHTML = `<p><strong>${r.name}</strong> : ${r.temp}°C • ${r.cond}<br>Humidité : ${r.hum}% • Vent : ${r.wind} km/h<br><em>${r.advice}</em></p>`;
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=Africa%2FDakar`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const cur = data.current;
+        if (!cur) return;
+        const t = Math.round(cur.temperature_2m);
+        const h = Math.round(cur.relative_humidity_2m);
+        const w = Math.round(cur.wind_speed_10m);
+        const cond = weatherCodeToText(cur.weather_code);
+        box.innerHTML = `<p><strong>${r.name} (Temps réel)</strong> : <strong>${t}°C</strong> • ${cond}<br>Humidité : ${h}% • Vent : ${w} km/h<br><span style="color:#15803d;">${r.advice}</span></p>`;
+      } catch (e) {}
+    }
+
+    function initFormation() {
+      const modWrap = document.getElementById("moduleButtons");
+      modWrap.innerHTML = "";
+      MODULE_THEMES.forEach((m, idx) => {
+        const b = document.createElement("button");
+        b.textContent = `Module ${idx + 1}`;
+        b.style.cssText = `padding:6px 10px; border-radius:999px; border:1px solid #15803d; font-size:12px; font-weight:700; cursor:pointer; background:${idx === currentModule ? "#15803d" : "#fff"}; color:${idx === currentModule ? "#fff" : "#14532d"};`;
+        b.onclick = () => { currentModule = idx; currentLesson = 0; initFormation(); };
+        modWrap.appendChild(b);
+      });
+
+      const lesWrap = document.getElementById("lessonButtons");
+      lesWrap.innerHTML = "";
+      MODULE_THEMES[currentModule].lessons.forEach((title, lIdx) => {
+        const b = document.createElement("button");
+        b.innerHTML = `<strong>Leçon ${lIdx + 1}</strong><br>${title}`;
+        b.style.cssText = `text-align:left; padding:8px; border-radius:10px; border:1px solid #cbd5e1; font-size:11px; cursor:pointer; background:${lIdx === currentLesson ? "#dcfce7" : "#fff"};`;
+        b.onclick = () => { currentLesson = lIdx; initFormation(); };
+        lesWrap.appendChild(b);
+      });
+
+      const title = MODULE_THEMES[currentModule].lessons[currentLesson];
+      const modName = MODULE_THEMES[currentModule].title;
+      const key = `${currentModule}_${currentLesson}`;
+      const detail = DETAILED_LESSONS[key] || {
+        code: `M${currentModule + 1}-L${String(currentLesson + 1).padStart(2, "0")}`,
+        objective: `Maîtriser les bases pratiques de "${title.toLowerCase()}" dans le cadre de ${modName.toLowerCase()}.`,
+        steps: [
+          `Observer attentivement les conditions de la parcelle avant toute action liée à : ${title.toLowerCase()}.`,
+          `Appliquer la méthode technique recommandée avec régularité et mesure.`,
+          `Consigner l'intervention dans le cahier de suivi de l'exploitation.`
+        ],
+        vigilance: `Vérifier les conditions météo, l'état des outils et respecter les consignes de sécurité.`,
+        summary: `Une bonne maîtrise de "${title}" améliore la régularité et la rentabilité des cultures.`
+      };
+
+      const author = userAccount && userAccount.name ? userAccount.name : "Apprenant AgriHorizon";
+      document.getElementById("pdfSheet").innerHTML = `
+        <div style="font-weight:800; color:#14532d; margin-bottom:4px;">AgriHorizon — Fiche PDF (${detail.code})</div>
+        <div style="font-size:11px; color:#4b5563; margin-bottom:8px;">${modName} • Préparé pour : ${author}</div>
+        <h3 style="color:#14532d; margin-bottom:6px;">Leçon ${currentLesson + 1} : ${title}</h3>
+        <p style="margin-bottom:6px;"><strong>Objectif :</strong> ${detail.objective}</p>
+        <p style="margin-bottom:4px;"><strong>Étapes pratiques :</strong></p>
+        <ul style="padding-left:18px; margin-bottom:6px;">${detail.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+        <p style="margin-bottom:6px;"><strong>Vigilance :</strong> ${detail.vigilance}</p>
+        <p><strong>À retenir :</strong> ${detail.summary}</p>
+      `;
+    }
+
+    function initQuiz() {
+      const wrap = document.getElementById("quizContainer");
+      wrap.innerHTML = QUIZ_BANK.map((item, qIdx) => `
+        <div style="background:#f4f7f5; padding:10px; border-radius:10px; margin-bottom:8px; font-size:13px;">
+          <div style="font-weight:700; margin-bottom:4px;">${qIdx + 1}. ${item.q}</div>
+          ${item.options.map((opt, oIdx) => `
+            <label style="display:block; margin-top:4px;">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}"> ${opt}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      QUIZ_BANK.forEach((item, qIdx) => {
+        const checked = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        if (checked && Number(checked.value) === item.ans) score++;
+      });
+      const pct = Math.round((score / QUIZ_BANK.length) * 100);
+      const passed = pct >= 70;
+      const nom = userAccount && userAccount.name ? userAccount.name : "Candidat AgriHorizon";
+      document.getElementById("quizResult").innerHTML = passed
+        ? `<div style="background:#dcfce7; color:#14532d; padding:10px; border-radius:10px;">Score : ${score}/${QUIZ_BANK.length} (${pct}%) — Admis ! Attestation validée pour ${nom}.</div>`
+        : `<div style="background:#fee2e2; color:#991b1b; padding:10px; border-radius:10px;">Score : ${score}/${QUIZ_BANK.length} (${pct}%) — Seuil requis : 70 %.</div>`;
+    }
+
+    function saveAccount() {
+      const name = document.getElementById("accName").value.trim();
+      const region = document.getElementById("accRegion").value.trim();
+      if (!name) return alert("Entre ton nom complet.");
+      userAccount = { name, region: region || "Tambacounda" };
+      localStorage.setItem("agrihorizon_account", JSON.stringify(userAccount));
+      renderAccount();
+      initFormation();
+    }
+
+    function renderAccount() {
+      const out = document.getElementById("accDisplay");
+      if (userAccount && userAccount.name) {
+        document.getElementById("accName").value = userAccount.name;
+        document.getElementById("accRegion").value = userAccount.region || "";
+        out.innerHTML = `<div style="background:#dcfce7; color:#14532d; padding:10px; border-radius:10px;">Compte actif : <strong>${userAccount.name}</strong> (${userAccount.region})</div>`;
+      }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    initRegions();
+    initFormation();
+    initQuiz();
+    renderAccount();
+  </script>
+</body>
+</html>
