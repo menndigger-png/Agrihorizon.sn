@@ -1,0 +1,102 @@
+<body>
+
+  <header>
+    <div class="brand">
+      <div>
+        <h1>AgriHorizon</h1>
+        <p>Cultivons ensemble un avenir vert • Contact : 76 770 06 31</p>
+      </div>
+    </div>
+    <div style="margin-top:8px; font-size:12px;">
+      <span id="liveDate">Chargement de la date...</span> • <strong id="liveTime">--:--:--</strong>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ACCUEIL & SERVICES -->
+    <section id="page-accueil" class="page active">
+      <div class="card">
+        <h2 style="font-size:18px; color:#14532d; margin-bottom:6px;">Ensemble, cultivons aujourd'hui les récoltes de demain !</h2>
+        <p style="font-size:13px; color:#4b5563;">Accompagnement technique, formation en PDF, météo régionale et conseils dédiés aux producteurs.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; color:#14532d; margin-bottom:10px;">Nos 6 Services</h3>
+        <ul style="padding-left:18px; font-size:13px; display:grid; gap:6px;">
+          <li><strong>01. Cultures maraîchères :</strong> installation, pépinières, irrigation et suivi.</li>
+          <li><strong>02. Aménagement d'un verger :</strong> choix des plants, plantation, taille et entretien.</li>
+          <li><strong>03. Espaces verts :</strong> conception, gazonnement et entretien durable.</li>
+          <li><strong>04. Conseil & accompagnement :</strong> appui terrain et organisation de l'exploitation.</li>
+          <li><strong>05. Fertilisation & protection phytosanitaire :</strong> apports raisonnés et gestion des nuisibles.</li>
+          <li><strong>06. Suivi technique :</strong> encadrement régulier des parcelles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. MÉTÉO -->
+    <section id="page-meteo" class="page" style="display:none;">
+      <div class="card">
+        <h2 style="font-size:16px; color:#14532d; margin-bottom:8px;">Météo régionale</h2>
+        <select id="regionSelect" onchange="renderMeteo()" style="width:100%; padding:10px; border-radius:10px; margin-bottom:10px;"></select>
+        <div id="meteoBox" style="font-size:13px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. FORMATION PDF -->
+    <section id="page-formation" class="page" style="display:none;">
+      <div class="card">
+        <h2 style="font-size:16px; color:#14532d; margin-bottom:8px;">Formation (5 modules × 10 leçons)</h2>
+        <div id="moduleButtons" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;"></div>
+        <div id="lessonButtons" style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:12px;"></div>
+        <button onclick="window.print()" style="width:100%; padding:10px; border:none; border-radius:10px; background:#facc15; color:#14532d; font-weight:700; cursor:pointer; margin-bottom:12px;">
+          Imprimer / Enregistrer en PDF
+        </button>
+        <div id="pdfSheet" style="border:2px dashed #15803d; border-radius:12px; padding:12px; font-size:13px;"></div>
+      </div>
+    </section>
+
+    <!-- 4. QUIZ & EXAMEN -->
+    <section id="page-quiz" class="page" style="display:none;">
+      <div class="card">
+        <h2 style="font-size:16px; color:#14532d; margin-bottom:8px;">Quiz & Examen (Seuil 70 %)</h2>
+        <div id="quizContainer"></div>
+        <button onclick="submitQuiz()" style="width:100%; padding:10px; border:none; border-radius:10px; background:#15803d; color:#fff; font-weight:700; cursor:pointer; margin-top:8px;">
+          Valider mes réponses
+        </button>
+        <div id="quizResult" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- 5. COMPTE -->
+    <section id="page-compte" class="page" style="display:none;">
+      <div class="card">
+        <h2 style="font-size:16px; color:#14532d; margin-bottom:8px;">Mon compte</h2>
+        <input type="text" id="accName" placeholder="Nom complet" style="width:100%; padding:10px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;" />
+        <input type="text" id="accRegion" placeholder="Région (ex. Tambacounda)" style="width:100%; padding:10px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;" />
+        <button onclick="saveAccount()" style="width:100%; padding:10px; border:none; border-radius:10px; background:#15803d; color:#fff; font-weight:700; cursor:pointer;">
+          Enregistrer
+        </button>
+        <div id="accDisplay" style="margin-top:10px; font-size:13px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. CONSEILS -->
+    <section id="page-conseil" class="page" style="display:none;">
+      <div class="card">
+        <h2 style="font-size:16px; color:#14532d; margin-bottom:8px;">Conseils agricoles</h2>
+        <p style="font-size:13px; margin-bottom:8px;">• Arrosez tôt le matin ou en fin de journée pour limiter l'évaporation.</p>
+        <p style="font-size:13px; margin-bottom:8px;">• Appliquez un paillage autour des plants et contrôlez régulièrement l'état sanitaire des feuilles.</p>
+        <p style="font-size:13px;">• Besoin d'un suivi terrain ? Appelez le <strong>76 770 06 31</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav style="position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #e5e7eb; display:grid; grid-template-columns:repeat(6,1fr); padding:6px 4px; z-index:30;">
+    <button onclick="navigateTo('accueil')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Accueil</button>
+    <button onclick="navigateTo('meteo')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Météo</button>
+    <button onclick="navigateTo('formation')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Formation</button>
+    <button onclick="navigateTo('quiz')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Quiz</button>
+    <button onclick="navigateTo('compte')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Compte</button>
+    <button onclick="navigateTo('conseil')" style="border:none; background:none; font-size:11px; font-weight:700; cursor:pointer;">Conseil</button>
+  </nav>
+  
